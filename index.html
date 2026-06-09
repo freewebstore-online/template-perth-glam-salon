@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Premium hair salon in Perth, Western Australia offering cuts, colour, styling, and bridal glam."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title data-fws-slot="business.name">Business Name</title>
+    <script>
+      (function () {
+        function readTheme() {
+          try {
+            return localStorage.getItem("theme");
+          } catch (error) {
+            return null;
+          }
+        }
+
+        const stored = readTheme();
+        const systemDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        if (stored ? stored === "dark" : systemDark) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            boxShadow: {
+              glow: "0 24px 80px -24px rgba(201, 142, 109, 0.45)",
+              glass: "0 20px 50px -20px rgba(30, 20, 15, 0.35)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+      }
+      
+      html::-webkit-scrollbar {
+        display: none; /* Chrome, Safari and Opera */
+      }
+
+      html,
+      body {
+        background-color: #f8f1ea;
+        color: #1c1917;
+      }
+
+      html.dark,
+      html[data-theme="dark"] {
+        background-color: #121212;
+        color: #f5f5f4;
+      }
+
+      html.dark body,
+      html[data-theme="dark"] body {
+        background-color: #121212;
+        color: #f5f5f4;
+      }
+
+      .glass {
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      .fade-up {
+        animation: fadeUp 0.75s ease both;
+      }
+
+      .fade-up-delay {
+        animation: fadeUp 0.95s ease both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-full bg-[#f8f1ea] text-stone-900 antialiased selection:bg-amber-200/60 dark:bg-[#121212] dark:text-stone-100"
+  >
+    <div class="relative isolate overflow-x-hidden theme-contrast">
+      <div
+        class="pointer-events-none absolute inset-x-0 top-[-12rem] h-[26rem] bg-[radial-gradient(circle_at_top,_rgba(242,190,164,0.45),_transparent_60%)] dark:bg-[radial-gradient(circle_at_top,_rgba(255,201,111,0.22),_transparent_58%)]"
+      ></div>
+      <div
+        class="pointer-events-none absolute -right-24 top-1/4 h-64 w-64 rounded-full bg-rose-200/40 blur-3xl dark:bg-amber-300/10"
+      ></div>
+      <div
+        class="pointer-events-none absolute -left-24 bottom-16 h-72 w-72 rounded-full bg-amber-200/35 blur-3xl dark:bg-amber-300/10"
+      ></div>
+
+      <header
+        class="sticky top-0 z-50 border-b border-stone-200/70 bg-[#f8f1ea]/75 glass dark:border-white/10 dark:bg-[#121212]/75 theme-panel"
+      >
+        <div
+          class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8"
+        >
+          <a
+            href="#home"
+            class="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.18em] text-stone-700 transition hover:text-stone-950 dark:text-amber-100/80 dark:hover:text-amber-100 theme-contrast"
+          >
+            <span
+              class="inline-block h-2 w-2 rounded-full bg-[#d18a72] dark:bg-amber-300"
+            ></span>
+            <span data-fws-slot="business.name">Aurora Atelier</span>
+          </a>
+
+          <nav
+            class="hidden items-center gap-6 text-sm text-stone-600 md:flex dark:text-stone-300 theme-muted"
+          >
+            <a
+              href="#services"
+              class="transition hover:text-stone-900 dark:hover:text-amber-100"
+              >Services</a
+            >
+            <a
+              href="#stylists"
+              class="transition hover:text-stone-900 dark:hover:text-amber-100"
+              >Stylists</a
+            >
+            <a
+              href="#gallery"
+              class="transition hover:text-stone-900 dark:hover:text-amber-100"
+              >Gallery</a
+            >
+            <a
+              href="#pricing"
+              class="transition hover:text-stone-900 dark:hover:text-amber-100"
+              >Pricing</a
+            >
+            <a
+              href="#contact"
+              class="transition hover:text-stone-900 dark:hover:text-amber-100"
+              >Contact</a
+            >
+          </nav>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button
+              id="nav-toggle"
+              type="button"
+              aria-label="Open menu"
+              aria-expanded="false"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-300/70 bg-white/70 text-stone-700 transition hover:scale-105 hover:border-stone-500 md:hidden dark:border-white/15 dark:bg-white/5 dark:text-amber-100 theme-toggle-ring"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="h-5 w-5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+            <button
+              id="theme-toggle"
+              type="button"
+              aria-label="Toggle dark mode"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-300/70 bg-white/70 text-stone-700 transition hover:scale-105 hover:border-stone-500 dark:border-white/15 dark:bg-white/5 dark:text-amber-100 theme-toggle-ring"
+            >
+              <svg
+                id="sun-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="h-5 w-5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 3v2.25M12 18.75V21M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M3 12h2.25M18.75 12H21M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6M15.75 12A3.75 3.75 0 1 1 8.25 12a3.75 3.75 0 0 1 7.5 0Z"
+                />
+              </svg>
+              <svg
+                id="moon-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="hidden h-5 w-5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M21 12.79A9 9 0 1 1 11.21 3c0 .13-.01.26-.01.39a7.5 7.5 0 0 0 9.8 7.16Z"
+                />
+              </svg>
+            </button>
+            <span
+              id="theme-label"
+              class="hidden text-xs font-semibold uppercase tracking-[0.2em] text-[#8f5e4f] dark:text-[#fcd34d] sm:inline"
+              >Dark</span
+            >
+            <a
+              href="#booking"
+              class="hidden rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-stone-700 sm:inline-flex dark:bg-amber-300 dark:text-[#17120d] dark:hover:bg-amber-200 theme-accent"
+              >Book Appointment</a
+            >
+          </div>
+        </div>
+
+        <div
+          id="mobile-nav"
+          class="mx-auto hidden max-w-7xl px-4 pb-4 sm:px-6 lg:px-8 md:hidden"
+        >
+          <div
+            class="rounded-3xl border border-stone-200/70 bg-white/90 p-4 shadow-glass dark:border-white/10 dark:bg-[#171717]/90 theme-panel"
+          >
+            <nav
+              class="grid gap-2 text-sm font-medium text-stone-700 dark:text-stone-200 theme-muted"
+            >
+              <a
+                href="#services"
+                class="rounded-2xl px-3 py-2 transition hover:bg-stone-100 dark:hover:bg-white/5"
+                >Services</a
+              >
+              <a
+                href="#stylists"
+                class="rounded-2xl px-3 py-2 transition hover:bg-stone-100 dark:hover:bg-white/5"
+                >Stylists</a
+              >
+              <a
+                href="#gallery"
+                class="rounded-2xl px-3 py-2 transition hover:bg-stone-100 dark:hover:bg-white/5"
+                >Gallery</a
+              >
+              <a
+                href="#pricing"
+                class="rounded-2xl px-3 py-2 transition hover:bg-stone-100 dark:hover:bg-white/5"
+                >Pricing</a
+              >
+              <a
+                href="#contact"
+                class="rounded-2xl px-3 py-2 transition hover:bg-stone-100 dark:hover:bg-white/5"
+                >Contact</a
+              >
+              <a
+                href="#booking"
+                class="mt-1 rounded-full bg-stone-900 px-4 py-3 text-center font-semibold text-white dark:bg-amber-300 dark:text-[#17120d]"
+                >Book Appointment</a
+              >
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section
+          id="home"
+          class="relative min-h-screen px-4 pb-14 pt-10 sm:px-6 lg:px-8 lg:pt-14"
+        >
+          <div
+            class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2"
+          >
+            <div class="fade-up order-2 lg:order-1">
+              <span
+                class="inline-flex rounded-full border border-[#d8b8aa] bg-white/65 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-[#8a5d4e] dark:border-amber-300/20 dark:bg-white/5 dark:text-amber-100 theme-accent"
+                >Perth, Western Australia</span
+              >
+              <h1
+                class="mt-6 text-4xl font-semibold leading-tight text-stone-900 sm:text-5xl lg:text-6xl dark:text-stone-100 theme-contrast"
+                data-fws-slot="business.tagline"
+              >
+                Radiant Hair Artistry, Crafted for Your Signature Look.
+              </h1>
+              <p
+                class="mt-5 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-300 theme-muted"
+                data-fws-slot="about.body"
+              >
+                We blend luxury service with advanced colour science, precision
+                cutting, and tailored styling for women who want polished
+                confidence every day.
+              </p>
+
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href="#booking"
+                  class="rounded-full bg-[#c98e6d] px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:bg-[#b97d5c] dark:bg-amber-300 dark:text-[#0f0e0c] dark:hover:bg-amber-200 theme-accent"
+                  >Reserve Your Glow Session</a
+                >
+                <a
+                  href="#services"
+                  class="rounded-full border border-stone-300 bg-white/80 px-6 py-3 text-sm font-semibold text-stone-700 transition hover:-translate-y-0.5 hover:border-stone-500 dark:border-white/20 dark:bg-white/5 dark:text-stone-200 dark:hover:border-amber-200/70"
+                  >Explore Services</a
+                >
+              </div>
+
+              <div
+                class="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3"
+                data-fws-slot-group="proof"
+              >
+                <div
+                  class="rounded-2xl border border-white/60 bg-white/60 p-4 glass dark:border-white/10 dark:bg-white/5 theme-panel-soft"
+                >
+                  <p
+                    class="text-2xl font-semibold text-stone-900 dark:text-amber-100"
+                    data-fws-slot="proof.years"
+                  >
+                    12+
+                  </p>
+                  <p
+                    class="mt-1 text-xs uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400"
+                  >
+                    Years Experience
+                  </p>
+                </div>
+                <div
+                  class="rounded-2xl border border-white/60 bg-white/60 p-4 glass dark:border-white/10 dark:bg-white/5 theme-panel-soft"
+                >
+                  <p
+                    class="text-2xl font-semibold text-stone-900 dark:text-amber-100"
+                    data-fws-slot="proof.rating"
+                  >
+                    4.9/5
+                  </p>
+                  <p
+                    class="mt-1 text-xs uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400"
+                  >
+                    Google Rating
+                  </p>
+                </div>
+                <div
+                  class="col-span-2 rounded-2xl border border-white/60 bg-white/60 p-4 glass dark:border-white/10 dark:bg-white/5 sm:col-span-1 theme-panel-soft"
+                >
+                  <p
+                    class="text-2xl font-semibold text-stone-900 dark:text-amber-100"
+                    data-fws-slot="proof.clients"
+                  >
+                    3,500+
+                  </p>
+                  <p
+                    class="mt-1 text-xs uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400"
+                  >
+                    Happy Clients
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="fade-up-delay order-1 lg:order-2">
+              <div
+                class="relative overflow-hidden rounded-[2rem] border border-white/60 bg-white/30 p-2 shadow-glass glass dark:border-white/10 dark:bg-white/5 theme-hero-surface"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=80"
+                  alt="Premium hair salon styling in Perth"
+                  class="h-[28rem] w-full rounded-[1.5rem] object-cover sm:h-[36rem]"
+                />
+                <div
+                  class="absolute inset-x-6 bottom-6 rounded-2xl border border-white/50 bg-white/70 p-4 glass dark:border-white/10 dark:bg-[#181818]/70 theme-panel"
+                >
+                  <p
+                    class="text-sm font-medium text-stone-800 dark:text-amber-100 theme-contrast"
+                  >
+                    Luxury Colour and Styling Specialists
+                  </p>
+                  <p
+                    class="mt-1 text-xs text-stone-600 dark:text-stone-300 theme-muted"
+                    data-fws-slot="contact.hours"
+                  >
+                    Mon-Sat: 9am-7pm | Sun: By appointment
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="services"
+          class="scroll-mt-24 px-4 sm:px-6 lg:px-8"
+          data-fws-slot-group="services"
+        >
+          <div class="mx-auto max-w-7xl">
+            <div class="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p
+                  class="text-xs uppercase tracking-[0.25em] text-[#a16f5e] dark:text-amber-200 theme-accent"
+                >
+                  Services
+                </p>
+                <h2 class="mt-2 text-3xl font-semibold sm:text-4xl">
+                  Tailored Salon Experiences
+                </h2>
+              </div>
+              <a
+                href="#booking"
+                class="text-sm font-semibold text-[#8f5e4f] transition hover:text-[#6f473a] dark:text-amber-100 dark:hover:text-amber-200 theme-accent"
+                >Book a consultation -></a
+              >
+            </div>
+
+            <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <article
+                class="group rounded-3xl border border-stone-200/70 bg-white/70 p-5 transition hover:-translate-y-1 hover:shadow-glow dark:border-white/10 dark:bg-white/5"
+              >
+                <h3
+                  class="text-lg font-semibold"
+                  data-fws-slot="services.1.name"
+                >
+                  Signature Cut & Finish
+                </h3>
+                <p
+                  class="mt-2 text-sm text-stone-600 dark:text-stone-300"
+                  data-fws-slot="services.1.desc"
+                >
+                  Precision sculpting with tailored wash, blow-dry, and style
+                  education.
+                </p>
+              </article>
+              <article
+                class="group rounded-3xl border border-stone-200/70 bg-white/70 p-5 transition hover:-translate-y-1 hover:shadow-glow dark:border-white/10 dark:bg-white/5"
+              >
+                <h3
+                  class="text-lg font-semibold"
+                  data-fws-slot="services.2.name"
+                >
+                  Balayage & Blonde
+                </h3>
+                <p
+                  class="mt-2 text-sm text-stone-600 dark:text-stone-300"
+                  data-fws-slot="services.2.desc"
+                >
+                  Hand-painted dimension and brightening crafted for your skin
+                  tone.
+                </p>
+              </article>
+              <article
+                class="group rounded-3xl border border-stone-200/70 bg-white/70 p-5 transition hover:-translate-y-1 hover:shadow-glow dark:border-white/10 dark:bg-white/5"
+              >
+                <h3
+                  class="text-lg font-semibold"
+                  data-fws-slot="services.3.name"
+                >
+                  Keratin & Repair Ritual
+                </h3>
+                <p
+                  class="mt-2 text-sm text-stone-600 dark:text-stone-300"
+                  data-fws-slot="services.3.desc"
+                >
+                  Smoothing therapies that restore shine and reduce frizz in
+                  Perth humidity.
+                </p>
+              </article>
+              <article
+                class="group rounded-3xl border border-stone-200/70 bg-white/70 p-5 transition hover:-translate-y-1 hover:shadow-glow dark:border-white/10 dark:bg-white/5"
+              >
+                <h3
+                  class="text-lg font-semibold"
+                  data-fws-slot="services.4.name"
+                >
+                  Event & Bridal Glam
+                </h3>
+                <p
+                  class="mt-2 text-sm text-stone-600 dark:text-stone-300"
+                  data-fws-slot="services.4.desc"
+                >
+                  Luxury upstyling and makeup coordination for weddings and
+                  red-carpet events.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="stylists"
+          class="scroll-mt-24 px-4 sm:px-6 lg:px-8"
+          data-fws-slot-group="team"
+        >
+          <div class="mx-auto max-w-7xl">
+            <div>
+              <p
+                class="text-xs uppercase tracking-[0.25em] text-[#a16f5e] dark:text-amber-200"
+              >
+                Stylists
+              </p>
+              <h2 class="mt-2 text-3xl font-semibold sm:text-4xl">
+                Meet Your Beauty Team
+              </h2>
+            </div>
+
+            <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <article
+                class="overflow-hidden rounded-3xl border border-stone-200/70 bg-white/70 dark:border-white/10 dark:bg-white/5"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80"
+                  alt="Senior hairstylist portrait"
+                  class="h-72 w-full object-cover transition duration-500 hover:scale-105"
+                />
+                <div class="p-5">
+                  <h3 class="text-lg font-semibold" data-fws-slot="team.1.name">
+                    Elena Hart
+                  </h3>
+                  <p
+                    class="text-sm text-[#946252] dark:text-amber-200"
+                    data-fws-slot="team.1.role"
+                  >
+                    Creative Director
+                  </p>
+                </div>
+              </article>
+              <article
+                class="overflow-hidden rounded-3xl border border-stone-200/70 bg-white/70 dark:border-white/10 dark:bg-white/5"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80"
+                  alt="Colour specialist portrait"
+                  class="h-72 w-full object-cover transition duration-500 hover:scale-105"
+                />
+                <div class="p-5">
+                  <h3 class="text-lg font-semibold" data-fws-slot="team.2.name">
+                    Mia Laurent
+                  </h3>
+                  <p
+                    class="text-sm text-[#946252] dark:text-amber-200"
+                    data-fws-slot="team.2.role"
+                  >
+                    Colour Specialist
+                  </p>
+                </div>
+              </article>
+              <article
+                class="overflow-hidden rounded-3xl border border-stone-200/70 bg-white/70 dark:border-white/10 dark:bg-white/5 sm:col-span-2 lg:col-span-1"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80"
+                  alt="Styling expert portrait"
+                  class="h-72 w-full object-cover transition duration-500 hover:scale-105"
+                />
+                <div class="p-5">
+                  <h3 class="text-lg font-semibold" data-fws-slot="team.3.name">
+                    Sophie Quinn
+                  </h3>
+                  <p
+                    class="text-sm text-[#946252] dark:text-amber-200"
+                    data-fws-slot="team.3.role"
+                  >
+                    Styling Artist
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="gallery"
+          class="scroll-mt-24 px-4 sm:px-6 lg:px-8"
+          data-fws-slot-group="gallery"
+        >
+          <div class="mx-auto max-w-7xl">
+            <p
+              class="text-xs uppercase tracking-[0.25em] text-[#a16f5e] dark:text-amber-200"
+            >
+              Before & After
+            </p>
+            <h2 class="mt-2 text-3xl font-semibold sm:text-4xl">
+              Transformations We Love
+            </h2>
+
+            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <figure
+                class="overflow-hidden rounded-3xl border border-stone-200/70 bg-white/70 dark:border-white/10 dark:bg-white/5"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1000&q=80"
+                  alt="Before and after blonde transformation"
+                  class="h-64 w-full object-cover transition duration-500 hover:scale-105"
+                />
+                <figcaption
+                  class="p-4 text-sm text-stone-600 dark:text-stone-300"
+                  data-fws-slot="gallery.1.caption"
+                >
+                  Warm brunette to dimensional honey blonde.
+                </figcaption>
+              </figure>
+              <figure
+                class="overflow-hidden rounded-3xl border border-stone-200/70 bg-white/70 dark:border-white/10 dark:bg-white/5"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1470259078422-826894b933aa?auto=format&fit=crop&w=1000&q=80"
+                  alt="Hair styling makeover with gloss finish"
+                  class="h-64 w-full object-cover transition duration-500 hover:scale-105"
+                />
+                <figcaption
+                  class="p-4 text-sm text-stone-600 dark:text-stone-300"
+                  data-fws-slot="gallery.2.caption"
+                >
+                  Silk press with shine-boosting gloss treatment.
+                </figcaption>
+              </figure>
+              <figure
+                class="overflow-hidden rounded-3xl border border-stone-200/70 bg-white/70 dark:border-white/10 dark:bg-white/5 sm:col-span-2 lg:col-span-1"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=1000&q=80"
+                  alt="Styled curls and elegant salon finish"
+                  class="h-64 w-full object-cover transition duration-500 hover:scale-105"
+                />
+                <figcaption
+                  class="p-4 text-sm text-stone-600 dark:text-stone-300"
+                  data-fws-slot="gallery.3.caption"
+                >
+                  Soft curls and shape refinement for evening glamour.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="pricing"
+          class="scroll-mt-24 px-4 sm:px-6 lg:px-8"
+          data-fws-slot-group="pricing"
+        >
+          <div class="mx-auto max-w-7xl">
+            <p
+              class="text-xs uppercase tracking-[0.25em] text-[#a16f5e] dark:text-amber-200"
+            >
+              Pricing
+            </p>
+            <h2 class="mt-2 text-3xl font-semibold sm:text-4xl">
+              Transparent Luxury Packages
+            </h2>
+
+            <div class="mt-8 grid gap-5 lg:grid-cols-3">
+              <article
+                class="rounded-3xl border border-stone-200/70 bg-white/70 p-6 dark:border-white/10 dark:bg-white/5"
+              >
+                <h3
+                  class="text-lg font-semibold"
+                  data-fws-slot="pricing.1.name"
+                >
+                  Essential Refresh
+                </h3>
+                <p
+                  class="mt-2 text-3xl font-semibold text-[#9a6654] dark:text-amber-200"
+                  data-fws-slot="pricing.1.price"
+                >
+                  $129
+                </p>
+                <p
+                  class="mt-3 text-sm text-stone-600 dark:text-stone-300"
+                  data-fws-slot="pricing.1.desc"
+                >
+                  Cut, cleanse, scalp ritual, and polished blow-dry.
+                </p>
+              </article>
+              <article
+                class="rounded-3xl border border-[#d7ad98] bg-gradient-to-b from-[#fff5ef] to-[#fde9df] p-6 shadow-glow dark:border-amber-300/20 dark:from-[#1d1814] dark:to-[#171310] dark:bg-none"
+              >
+                <p
+                  class="text-xs font-semibold uppercase tracking-[0.2em] text-[#9a6654] dark:text-amber-200"
+                >
+                  Most Loved
+                </p>
+                <h3
+                  class="mt-1 text-lg font-semibold"
+                  data-fws-slot="pricing.2.name"
+                >
+                  Signature Colour
+                </h3>
+                <p
+                  class="mt-2 text-3xl font-semibold text-[#9a6654] dark:text-amber-200"
+                  data-fws-slot="pricing.2.price"
+                >
+                  $289
+                </p>
+                <p
+                  class="mt-3 text-sm text-stone-600 dark:text-stone-300"
+                  data-fws-slot="pricing.2.desc"
+                >
+                  Custom balayage, gloss toning, treatment, and style finish.
+                </p>
+              </article>
+              <article
+                class="rounded-3xl border border-stone-200/70 bg-white/70 p-6 dark:border-white/10 dark:bg-white/5"
+              >
+                <h3
+                  class="text-lg font-semibold"
+                  data-fws-slot="pricing.3.name"
+                >
+                  Bridal Luxe
+                </h3>
+                <p
+                  class="mt-2 text-3xl font-semibold text-[#9a6654] dark:text-amber-200"
+                  data-fws-slot="pricing.3.price"
+                >
+                  $420
+                </p>
+                <p
+                  class="mt-3 text-sm text-stone-600 dark:text-stone-300"
+                  data-fws-slot="pricing.3.desc"
+                >
+                  Trial, wedding-day styling, veil support, and touch-up
+                  guidance.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="scroll-mt-24 px-4 sm:px-6 lg:px-8"
+          data-fws-slot-group="testimonials"
+        >
+          <div class="mx-auto max-w-7xl">
+            <p
+              class="text-xs uppercase tracking-[0.25em] text-[#a16f5e] dark:text-amber-200"
+            >
+              Testimonials
+            </p>
+            <h2 class="mt-2 text-3xl font-semibold sm:text-4xl">
+              Loved Across Perth
+            </h2>
+
+            <div class="mt-8 grid gap-5 md:grid-cols-3">
+              <blockquote
+                class="rounded-3xl border border-stone-200/70 bg-white/70 p-5 dark:border-white/10 dark:bg-white/5"
+              >
+                <p
+                  class="text-sm leading-relaxed text-stone-700 dark:text-stone-200"
+                  data-fws-slot="testimonials.1.quote"
+                >
+                  "Best balayage I have ever had. The colour lasted beautifully
+                  and still looked expensive weeks later."
+                </p>
+                <cite
+                  class="mt-4 block text-xs uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400"
+                  data-fws-slot="testimonials.1.author"
+                  >Amelia R.</cite
+                >
+              </blockquote>
+              <blockquote
+                class="rounded-3xl border border-stone-200/70 bg-white/70 p-5 dark:border-white/10 dark:bg-white/5"
+              >
+                <p
+                  class="text-sm leading-relaxed text-stone-700 dark:text-stone-200"
+                  data-fws-slot="testimonials.2.quote"
+                >
+                  "From consultation to final style, everything felt thoughtful,
+                  polished, and truly premium."
+                </p>
+                <cite
+                  class="mt-4 block text-xs uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400"
+                  data-fws-slot="testimonials.2.author"
+                  >Chloe M.</cite
+                >
+              </blockquote>
+              <blockquote
+                class="rounded-3xl border border-stone-200/70 bg-white/70 p-5 dark:border-white/10 dark:bg-white/5"
+              >
+                <p
+                  class="text-sm leading-relaxed text-stone-700 dark:text-stone-200"
+                  data-fws-slot="testimonials.3.quote"
+                >
+                  "My wedding hair was flawless all day. The team made me feel
+                  calm, confident, and radiant."
+                </p>
+                <cite
+                  class="mt-4 block text-xs uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400"
+                  data-fws-slot="testimonials.3.author"
+                  >Bianca T.</cite
+                >
+              </blockquote>
+            </div>
+          </div>
+        </section>
+
+        <section id="booking" class="scroll-mt-24 px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-7xl">
+            <div
+              class="relative overflow-hidden rounded-[2rem] border border-[#d6b2a0] bg-gradient-to-r from-[#f8e4d7] via-[#f6e9df] to-[#fdf3ec] p-8 shadow-glow dark:border-amber-300/20 dark:from-[#1f1814] dark:via-[#1a1512] dark:to-[#18120f]"
+            >
+              <div
+                class="absolute -right-8 -top-8 h-36 w-36 rounded-full bg-white/40 blur-2xl dark:bg-amber-200/10"
+              ></div>
+              <div
+                class="relative flex flex-wrap items-center justify-between gap-6"
+              >
+                <div>
+                  <p
+                    class="text-xs uppercase tracking-[0.2em] text-[#9a6654] dark:text-amber-200"
+                  >
+                    Booking CTA
+                  </p>
+                  <h2 class="mt-2 text-3xl font-semibold sm:text-4xl">
+                    Ready for Your Signature Hair Moment?
+                  </h2>
+                  <p
+                    class="mt-3 max-w-2xl text-sm text-stone-700 dark:text-stone-300"
+                  >
+                    Appointments are limited each week to maintain boutique
+                    service quality. Secure your preferred stylist and time now.
+                  </p>
+                </div>
+                <a
+                  href="#contact"
+                  class="rounded-full bg-stone-900 px-7 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-stone-700 dark:bg-amber-300 dark:text-[#1a150f] dark:hover:bg-amber-200"
+                  >Book Your Appointment</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="contact"
+          class="scroll-mt-24 px-4 pb-20 sm:px-6 lg:px-8"
+          data-fws-slot-group="contact"
+        >
+          <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2">
+            <div
+              class="rounded-3xl border border-stone-200/70 bg-white/70 p-7 dark:border-white/10 dark:bg-white/5"
+            >
+              <p
+                class="text-xs uppercase tracking-[0.25em] text-[#a16f5e] dark:text-amber-200"
+              >
+                Contact
+              </p>
+              <h2 class="mt-2 text-3xl font-semibold">
+                Visit Our Perth Studio
+              </h2>
+              <div
+                class="mt-6 space-y-4 text-sm text-stone-700 dark:text-stone-200"
+              >
+                <p>
+                  <span class="font-semibold">Address:</span>
+                  <span data-fws-slot="contact.address"
+                    >12 Hay Street, Perth WA 6000</span
+                  >
+                </p>
+                <p>
+                  <span class="font-semibold">Phone:</span>
+                  <a
+                    href="tel:+61890000000"
+                    data-fws-slot="contact.phone"
+                    class="underline decoration-stone-300 underline-offset-4 transition hover:decoration-stone-700 dark:decoration-white/25 dark:hover:decoration-amber-200"
+                    >(08) 9000 0000</a
+                  >
+                </p>
+                <p>
+                  <span class="font-semibold">Email:</span>
+                  <a
+                    href="mailto:hello@auroraatelier.com.au"
+                    data-fws-slot="contact.email"
+                    class="underline decoration-stone-300 underline-offset-4 transition hover:decoration-stone-700 dark:decoration-white/25 dark:hover:decoration-amber-200"
+                    >hello@auroraatelier.com.au</a
+                  >
+                </p>
+                <p>
+                  <span class="font-semibold">Hours:</span>
+                  <span data-fws-slot="contact.hours"
+                    >Mon-Sat 9am-7pm, Sun by appointment</span
+                  >
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="overflow-hidden rounded-3xl border border-stone-200/70 bg-white/70 dark:border-white/10 dark:bg-white/5"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?auto=format&fit=crop&w=1200&q=80"
+                alt="Elegant salon interior in Australia"
+                class="h-full min-h-72 w-full object-cover"
+              />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer
+        class="border-t border-stone-200/80 px-4 py-8 text-center text-sm text-stone-500 dark:border-white/10 dark:text-stone-400 sm:px-6 lg:px-8"
+      >
+        <p class="mb-2" data-fws-slot="business.name">Aurora Atelier</p>
+        <span data-fws-slot="fws.byline"
+          >Template by kirantikoo · made with FreeWebStore</span
+        >
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const root = document.documentElement;
+        const toggle = document.getElementById("theme-toggle");
+        const navToggle = document.getElementById("nav-toggle");
+        const mobileNav = document.getElementById("mobile-nav");
+        const sun = document.getElementById("sun-icon");
+        const moon = document.getElementById("moon-icon");
+        const themeLabel = document.getElementById("theme-label");
+
+        function readTheme() {
+          try {
+            return localStorage.getItem("theme");
+          } catch (error) {
+            return null;
+          }
+        }
+
+        function writeTheme(value) {
+          try {
+            localStorage.setItem("theme", value);
+          } catch (error) {
+            return;
+          }
+        }
+
+        function syncTheme(isDark) {
+          root.classList.toggle("dark", isDark);
+          root.setAttribute("data-theme", isDark ? "dark" : "light");
+          root.style.colorScheme = isDark ? "dark" : "light";
+          sun.classList.toggle("hidden", isDark);
+          moon.classList.toggle("hidden", !isDark);
+          toggle.setAttribute("aria-pressed", String(isDark));
+          toggle.setAttribute(
+            "title",
+            isDark ? "Switch to light mode" : "Switch to dark mode",
+          );
+          if (themeLabel) {
+            themeLabel.textContent = isDark ? "Dark" : "Light";
+          }
+        }
+
+        const stored = readTheme();
+        const systemDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        syncTheme(stored ? stored === "dark" : systemDark);
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            const nextIsDark = !root.classList.contains("dark");
+            syncTheme(nextIsDark);
+            writeTheme(nextIsDark ? "dark" : "light");
+          });
+        }
+
+        if (navToggle && mobileNav) {
+          navToggle.addEventListener("click", function () {
+            const isHidden = mobileNav.classList.toggle("hidden");
+            navToggle.setAttribute("aria-expanded", String(!isHidden));
+          });
+
+          mobileNav.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+              mobileNav.classList.add("hidden");
+              navToggle.setAttribute("aria-expanded", "false");
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
