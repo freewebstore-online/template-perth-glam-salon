@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "slug": "perth-glam-salon",
+  "category": "beauty.hairsalon",
+  "slot_schema_version": 1,
+  "author": {
+    "handle": "kirantikoo"
+  },
+  "license": "MIT"
+}
